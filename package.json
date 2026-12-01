@@ -1,0 +1,28 @@
+{
+  "name": "cordova-plugin-android-share",
+  "version": "1.0.0",
+  "description": "Android system share sheet for text, links and files",
+  "cordova": {
+    "id": "cordova-plugin-android-share",
+    "platforms": [
+      "android"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itgenio/cordova-plugin-android-share.git"
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "share"
+  ],
+  "engines": {
+    "cordovaDependencies": {
+      "1.0.0": {
+        "cordova-android": ">=12.0.0"
+      }
+    }
+  },
+  "license": "MIT"
+}

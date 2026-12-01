@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-android-share"
+        version="1.0.0">
+  <name>AndroidShare</name>
+  <description>Android system share sheet for text, links and files</description>
+  <license>MIT</license>
+
+  <engines>
+    <engine name="cordova-android" version=">=12.0.0" />
+  </engines>
+
+  <platform name="android">
+    <js-module src="www/androidShare.js" name="AndroidShare">
+      <clobbers target="cordova.plugins.androidShare" />
+    </js-module>
+
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="AndroidShare">
+        <param name="android-package" value="io.itgen.cordova.androidshare.AndroidSharePlugin" />
+      </feature>
+    </config-file>
+
+    <config-file target="AndroidManifest.xml" parent="application">
+      <provider
+          android:name="io.itgen.cordova.androidshare.AndroidShareFileProvider"
+          android:authorities="${applicationId}.androidshare.provider"
+          android:exported="false"
+          android:grantUriPermissions="true">
+        <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/android_share_paths" />
+      </provider>
+    </config-file>
+
+    <source-file src="src/android/AndroidSharePlugin.java" target-dir="src/io/itgen/cordova/androidshare" />
+    <source-file src="src/android/AndroidShareFileProvider.java" target-dir="src/io/itgen/cordova/androidshare" />
+    <resource-file src="src/android/xml/android_share_paths.xml" target="res/xml/android_share_paths.xml" />
+  </platform>
+</plugin>
